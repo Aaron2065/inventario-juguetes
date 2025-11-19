@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Inventario de Juguetes</h3>
+  <button class="btn btn-primary" (click)="goCreate()">Agregar Producto</button>
+</div>
+
+<div *ngIf="loading" class="text-center">Cargando...</div>
+
+<table class="table table-striped" *ngIf="!loading && products?.length">
+  <thead class="table-dark">
+    <tr>
+      <th>Id</th><th>Nombre</th><th>Edad</th><th>Precio</th><th>Compañía</th><th>Imagen</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of products">
+      <td>{{ p.id }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.restriccionEdad ?? '-' }}</td>
+      <td>{{ p.precio | currency }}</td>
+      <td>{{ p.compania }}</td>
+      <td>
+        <img *ngIf="p.imagen" [src]="'data:image/png;base64,' + p.imagen" alt="img" style="height:40px; object-fit:cover;">
+        <span *ngIf="!p.imagen">-</span>
+      </td>
+      <td>
+        <button class="btn btn-sm btn-secondary me-1" (click)="goEdit(p.id)">Actualizar</button>
+        <button class="btn btn-sm btn-danger" (click)="askDelete(p.id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && (!products || products.length === 0)" class="alert alert-info">No hay productos aún.</div>
+
+<app-confirm-modal
+  [visible]="confirmVisible"
+  title="Eliminar producto"
+  message="¿Deseas eliminar este producto?"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()">
+</app-confirm-modal>

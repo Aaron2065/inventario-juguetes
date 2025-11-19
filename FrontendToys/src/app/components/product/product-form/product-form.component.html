@@ -1,0 +1,61 @@
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>{{ isEdit ? 'Editar producto' : 'Crear producto' }}</h4>
+    </div>
+    <div class="card-body">
+        <form (ngSubmit)="submit()" [formGroup]="form" novalidate>
+            <div class="mb-3">
+                <label class="form-label">Nombre *</label>
+                <input class="form-control" formControlName="Nombre">
+                <div *ngIf="f['Nombre'].touched && f['Nombre'].invalid" class="text-danger small">
+                    <div *ngIf="f['Nombre'].errors?.['required']">El nombre es requerido.</div>
+                    <div *ngIf="f['Nombre'].errors?.['maxlength']">Máximo 50 caracteres.</div>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Compañía *</label>
+                <input class="form-control" formControlName="Compania">
+                <div *ngIf="f['Compania'].touched && f['Compania'].invalid" class="text-danger small">
+                    <div *ngIf="f['Compania'].errors?.['required']">La compañía es requerida.</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Precio *</label>
+                <input type="number" class="form-control" formControlName="Precio">
+                <div *ngIf="f['Precio'].touched && f['Precio'].invalid" class="text-danger small">
+                    <div *ngIf="f['Precio'].errors?.['required']">El precio es requerido.</div>
+                    <div *ngIf="f['Precio'].errors?.['min']">Mínimo $1.</div>
+                    <div *ngIf="f['Precio'].errors?.['max']">Máximo $1000.</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Edad máxima</label>
+                <input type="number" class="form-control" formControlName="RestriccionEdad">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción</label>
+                <textarea class="form-control" rows="3" formControlName="Descripcion"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Imagen</label>
+                <input type="file" accept="image/*" class="form-control" (change)="onFileChange($event)">
+            </div>
+
+            <div *ngIf="previewImage" class="mb-3">
+                <label class="form-label">Vista previa</label><br />
+                <img [src]="previewImage" alt="preview" style="max-width:200px; max-height:200px; object-fit:cover;">
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">{{ isEdit ? 'Actualizar' : 'Crear' }}</button>
+                <button type="button" class="btn btn-secondary" (click)="cancel()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
